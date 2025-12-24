@@ -1,0 +1,27 @@
+*{
+	padding: 0;
+	margin: 0;
+	border: 0;
+	box-sizing: border-box;
+}
+
+body{
+  min-height: 100vh;
+}
+
+body[data-tema='escuro']{
+  background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(9,9,121,1) 100%);
+  color: #f2f2f2;
+}
+
+body[data-tema='claro']{
+  background: linear-gradient(90deg, rgba(240,242,255,1) 0%, rgba(235,240,255,1) 35%, rgba(245,247,255,1) 100%);
+  color: #111;
+}
+
+body[data-tema='claro'] .navbar-dark .navbar-nav .nav-link,
+body[data-tema='claro'] .navbar-dark .navbar-brand{
+  color: rgba(255,255,255,0.9);
+}
+
+a{ text-decoration: none; }

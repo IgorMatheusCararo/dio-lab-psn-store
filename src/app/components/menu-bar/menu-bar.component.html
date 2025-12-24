@@ -1,0 +1,33 @@
+<nav class="navbar navbar-expand-lg navbar-dark topo">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <img src="assets/ps-logo.png" alt="playstation logo" width="140" height="32">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuTopo">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuTopo">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Loja</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/favoritos" routerLinkActive="active">Favoritos ({{ quantidadeFavoritos }})</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/carrinho" routerLinkActive="active">Carrinho ({{ quantidadeCarrinho }})</a>
+        </li>
+      </ul>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-outline-light" type="button" (click)="alternarTema()">
+          <span *ngIf="tema === 'escuro'; else temaClaro">Tema: Escuro</span>
+          <ng-template #temaClaro>Tema: Claro</ng-template>
+        </button>
+        <a class="btn btn-sm btn-outline-secondary" href="https://github.com/felipeAguiarCode/angular-psn-store-clone" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </div>
+</nav>

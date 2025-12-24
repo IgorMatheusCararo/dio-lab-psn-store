@@ -1,0 +1,56 @@
+<div class="container py-4" *ngIf="!carregando; else carregandoTpl">
+  <div *ngIf="produto; else naoEncontradoTpl" class="row g-4">
+    <div class="col-12 col-lg-5">
+      <div class="card bg-transparent border-0">
+        <img class="img-fluid rounded-3" [src]="produto.imagem" [alt]="produto.titulo">
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
+      <div class="d-flex align-items-start justify-content-between gap-3">
+        <div>
+          <h2 class="mb-1">{{ produto.titulo }}</h2>
+          <div class="text-muted mb-2">{{ produto.categoria }} • {{ produto.plataforma }}</div>
+          <span class="badge bg-primary">{{ produto.selo }}</span>
+          <span *ngIf="percentualDesconto() > 0" class="badge bg-success ms-2">-{{ percentualDesconto() }}%</span>
+        </div>
+
+        <button class="btn btn-outline-light btn-sm" (click)="alternarFavorito()">
+          <span *ngIf="estaFavorito(); else favoritoOff">★</span>
+          <ng-template #favoritoOff>☆</ng-template>
+        </button>
+      </div>
+
+      <p class="mt-3">{{ produto.descricao }}</p>
+
+      <div class="mt-3 d-flex align-items-baseline gap-3">
+        <div class="fs-3 fw-semibold">{{ precoEmReal(produto.preco) }}</div>
+        <div *ngIf="produto.precoOriginal > produto.preco" class="text-muted text-decoration-line-through">
+          {{ precoEmReal(produto.precoOriginal) }}
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2 flex-wrap">
+        <button class="btn btn-primary" (click)="adicionarAoCarrinho()">Adicionar ao carrinho</button>
+        <a class="btn btn-outline-secondary" routerLink="/">Voltar</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #carregandoTpl>
+  <div class="container py-4">
+    <div class="placeholder-glow">
+      <div class="placeholder col-6 mb-2"></div>
+      <div class="placeholder col-12 mb-2"></div>
+      <div class="placeholder col-10"></div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #naoEncontradoTpl>
+  <div class="container py-4">
+    <h3>Produto não encontrado</h3>
+    <a class="btn btn-outline-secondary mt-3" routerLink="/">Voltar</a>
+  </div>
+</ng-template>

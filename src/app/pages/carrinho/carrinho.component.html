@@ -1,0 +1,65 @@
+<div class="container py-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="m-0">Carrinho</h2>
+    <button class="btn btn-outline-danger btn-sm" [disabled]="itens.length === 0" (click)="limpar()">Limpar</button>
+  </div>
+
+  <div *ngIf="itens.length > 0; else vazioTpl" class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th class="text-end">Preço</th>
+          <th class="text-center" style="width: 160px;">Quantidade</th>
+          <th class="text-end">Total</th>
+          <th style="width: 60px;"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of itens">
+          <td>
+            <div class="d-flex gap-3 align-items-center">
+              <img [src]="item.produto.imagem" [alt]="item.produto.titulo" class="thumb rounded">
+              <div>
+                <div class="fw-semibold">{{ item.produto.titulo }}</div>
+                <div class="text-muted small">{{ item.produto.plataforma }}</div>
+              </div>
+            </div>
+          </td>
+          <td class="text-end">{{ precoEmReal(item.produto.preco) }}</td>
+          <td class="text-center">
+            <input class="form-control form-control-sm text-center" type="number" min="1"
+              [value]="item.quantidade" (change)="alterarQuantidade(item.produto.id, $any($event.target).value)">
+          </td>
+          <td class="text-end">{{ precoEmReal(item.quantidade * item.produto.preco) }}</td>
+          <td class="text-end">
+            <button class="btn btn-outline-secondary btn-sm" (click)="remover(item.produto.id)">X</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="itens.length > 0" class="d-flex justify-content-end">
+    <div class="card resumo">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <span>Itens</span>
+          <span>{{ totalItens() }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Subtotal</span>
+          <span class="fw-semibold">{{ precoEmReal(subtotal()) }}</span>
+        </div>
+        <a routerLink="/" class="btn btn-primary w-100 mt-2">Continuar comprando</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #vazioTpl>
+  <div class="alert alert-secondary">
+    Seu carrinho está vazio.
+    <a routerLink="/" class="ms-2">Voltar para a loja</a>
+  </div>
+</ng-template>

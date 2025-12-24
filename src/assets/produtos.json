@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "titulo": "Battlefield 1",
+    "descricao": "Guerra total com campanha e multiplayer intenso.",
+    "preco": 129.99,
+    "precoOriginal": 199.99,
+    "plataforma": "PS4",
+    "categoria": "Tiro",
+    "selo": "DIGITAL",
+    "imagem": "assets/bt-1.jpg",
+    "avaliacao": 4.5,
+    "destaque": true
+  },
+  {
+    "id": 2,
+    "titulo": "Battlefield 4",
+    "descricao": "Conflitos modernos com destruição e veículos.",
+    "preco": 269.99,
+    "precoOriginal": 349.99,
+    "plataforma": "PS5",
+    "categoria": "Tiro",
+    "selo": "EXCLUSIVE",
+    "imagem": "assets/bt-4.jpg",
+    "avaliacao": 4.7,
+    "destaque": true
+  },
+  {
+    "id": 3,
+    "titulo": "Battlefield V",
+    "descricao": "Volte para a Segunda Guerra em batalhas épicas.",
+    "preco": 239.99,
+    "precoOriginal": 299.99,
+    "plataforma": "PS5",
+    "categoria": "Tiro",
+    "selo": "BEST OF YEAR",
+    "imagem": "assets/bt-5.jpg",
+    "avaliacao": 4.2,
+    "destaque": false
+  },
+  {
+    "id": 4,
+    "titulo": "Battlefield: Hardline",
+    "descricao": "Polícia x crime em modos rápidos e agressivos.",
+    "preco": 369.99,
+    "precoOriginal": 369.99,
+    "plataforma": "PS3 PS4 PS5",
+    "categoria": "Ação",
+    "selo": "NEW",
+    "imagem": "assets/bt-hardline.jpg",
+    "avaliacao": 3.9,
+    "destaque": false
+  },
+  {
+    "id": 5,
+    "titulo": "Battlefield: Bad Company 2",
+    "descricao": "Clássico com destruição e gameplay divertido.",
+    "preco": 59.99,
+    "precoOriginal": 99.99,
+    "plataforma": "PS3",
+    "categoria": "Tiro",
+    "selo": "CLÁSSICO",
+    "imagem": "assets/bt-bad-company-2.jpg",
+    "avaliacao": 4.6,
+    "destaque": false
+  },
+  {
+    "id": 6,
+    "titulo": "Assassin's Creed",
+    "descricao": "Aventura em mundo histórico com stealth e combate.",
+    "preco": 89.99,
+    "precoOriginal": 149.99,
+    "plataforma": "PS3",
+    "categoria": "Aventura",
+    "selo": "DIGITAL",
+    "imagem": "assets/ac-cover.jpg",
+    "avaliacao": 4.1,
+    "destaque": false
+  }
+]

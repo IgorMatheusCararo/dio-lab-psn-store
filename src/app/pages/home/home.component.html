@@ -1,0 +1,58 @@
+<div class="container py-4">
+  <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-end justify-content-between mb-3">
+    <div class="flex-grow-1">
+      <label class="form-label mb-1">Buscar</label>
+      <input class="form-control" type="text" [value]="termoBusca" (input)="alterarBusca($any($event.target).value)" placeholder="Nome, categoria, plataforma...">
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap">
+      <div>
+        <label class="form-label mb-1">Categoria</label>
+        <select class="form-select" [value]="categoriaSelecionada" (change)="alterarCategoria($any($event.target).value)">
+          <option value="todas">Todas</option>
+          <option *ngFor="let categoria of categorias" [value]="categoria">{{ categoria }}</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="form-label mb-1">Ordenar</label>
+        <select class="form-select" [value]="ordenacao" (change)="alterarOrdenacao($any($event.target).value)">
+          <option value="relevancia">Relevância</option>
+          <option value="menorPreco">Menor preço</option>
+          <option value="maiorPreco">Maior preço</option>
+          <option value="alfabetica">A-Z</option>
+        </select>
+      </div>
+
+      <div class="d-flex align-items-end">
+        <button class="btn btn-outline-secondary" (click)="alternarDestaques()">
+          <span *ngIf="apenasDestaques; else destaquesOff">Destaques: ON</span>
+          <ng-template #destaquesOff>Destaques: OFF</ng-template>
+        </button>
+      </div>
+
+      <div class="d-flex align-items-end">
+        <button class="btn btn-outline-danger" (click)="limparFiltros()">Limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="produtosVisiveis.length > 0; else vazioTpl" class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3" *ngFor="let produto of produtosVisiveis">
+      <app-cartao-produto
+        [produto]="produto"
+        [favorito]="eFavorito(produto.id)"
+        (adicionar)="adicionarAoCarrinho($event)"
+        (alternarFavorito)="alternarFavorito($event)"
+      ></app-cartao-produto>
+    </div>
+  </div>
+</div>
+
+<ng-template #vazioTpl>
+  <div class="container py-4">
+    <div class="alert alert-secondary">
+      Nenhum produto encontrado com os filtros atuais.
+    </div>
+  </div>
+</ng-template>
